@@ -1,0 +1,29 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(uv add:*)",
+      "Bash(rm /Users/baotruong/slides/preferFeed/algo_sim/2026-05-05-user-archetypes/results/binarize/*.parquet /Users/baotruong/slides/preferFeed/algo_sim/2026-05-05-user-archetypes/results/bounce_back/*.parquet && uv run python 2026-05-05-user-archetypes/run_archetypes.py 2>&1 | grep -v \"^warning\")",
+      "Bash(python3 -)",
+      "Bash(cp /Users/baotruong/slides/.claude/skills/tex-quarto-reveal/templates/theme.scss \\\\ *)",
+      "Bash(python3 /Users/baotruong/slides/.claude/skills/tex-quarto-reveal/scripts/assemble_slides.py .)",
+      "Bash(pip install *)",
+      "Bash(brew list *)",
+      "Bash(brew install *)",
+      "Bash(pdftoppm -v)",
+      "Bash(pdftoppm -r 200 -png hte_topic.pdf png/hte_topic)",
+      "Bash(pdftoppm -r 200 -png hte_pid.pdf png/hte_pid)",
+      "Bash(pdftoppm -r 200 -png main_RQ4.pdf png/main_RQ4)",
+      "Bash(pdftoppm -r 200 -png robustness_RQ1.pdf png/robustness_RQ1)",
+      "Bash(pdftoppm -r 200 -png manip_check.pdf png/manip_check)",
+      "Bash(python3 /Users/baotruong/slides/.claire/skills/tex-quarto-reveal/scripts/assemble_slides.py .)",
+      "Bash(open /Users/baotruong/slides/dante2/slides/rendered/slides.html)",
+      "Bash(python3 /Users/baotruong/slides/.claude/skills/tex-quarto-reveal/scripts/check_assets.py .)",
+      "Bash(identify /Users/baotruong/slides/dante2/slides/figures/logo_affiliations.png)",
+      "Edit(/.claude/skills/tex-quarto-reveal/**)"
+    ],
+    "additionalDirectories": [
+      "/Users/baotruong/slides/preferFeed/algo_sim/2026-05-05-user-archetypes/results/binarize",
+      "/Users/baotruong/slides/.claude/skills/tex-quarto-reveal/templates"
+    ]
+  }
+}

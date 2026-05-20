@@ -1,0 +1,64 @@
+---
+title: "Talk Title"
+subtitle: "Optional subtitle"
+author: "Author Name"
+format:
+  revealjs:
+    theme: [default, theme.scss]
+    slide-number: true
+    controls: true
+    preview-links: auto
+    transition: fade
+    center: false
+    incremental: false
+    hash: true
+---
+
+## Talk framing title
+
+One-sentence framing line that explains the question or claim.
+
+::: notes
+State the audience, setting, and desired tone here while drafting.
+:::
+
+## Why this question matters {.section-intro}
+
+- One reason the problem matters
+- One tension, gap, or puzzle
+- One line on why the audience should care now
+
+## The design isolates the key variation {.method-slide}
+
+:::: {.columns}
+::: {.column width="58%"}
+![](figures/design-overview.svg)
+:::
+::: {.column width="42%"}
+- Source of variation
+- Why it is credible
+- What assumption matters most
+:::
+::::
+
+::: notes
+Keep spoken detail here instead of crowding the slide.
+:::
+
+## The main result is concentrated in high-risk regions {.result-slide}
+
+![](figures/main-result.svg)
+
+Short interpretation line.
+
+## Why this matters {.implication-slide}
+
+- Main scientific implication
+- Practical or theoretical implication
+- One sentence on limits or scope
+
+## Appendix
+
+## Backup: robustness across specifications {.appendix-slide}
+
+![](figures/robustness.svg)
