@@ -1,0 +1,5 @@
+interface:
+  display_name: Tex to Quarto Slides
+  short_description: Turn scientific .tex files and figures into polished Quarto/reveal.js slide decks with rhetoric and graphics review loops.
+  icon: presentation-chart
+  color: blue

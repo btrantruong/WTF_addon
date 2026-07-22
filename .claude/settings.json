@@ -1,6 +1,7 @@
 {
   "permissions": {
     "allow": [
+      "Bash(.venv/bin/python3*)",
       "Bash(uv add:*)",
       "Bash(rm /Users/baotruong/slides/preferFeed/algo_sim/2026-05-05-user-archetypes/results/binarize/*.parquet /Users/baotruong/slides/preferFeed/algo_sim/2026-05-05-user-archetypes/results/bounce_back/*.parquet && uv run python 2026-05-05-user-archetypes/run_archetypes.py 2>&1 | grep -v \"^warning\")",
       "Bash(python3 -)",

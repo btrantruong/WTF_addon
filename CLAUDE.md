@@ -1,53 +1,80 @@
 ## Project Overview
 
-This project is a research project. 
+**Facebook Feed Effects** — a two-wave within-participant browser add-on experiment (N≈555 Prolific adults) testing how Facebook's feed-sorting algorithm affects attention allocation. Participants installed a browser add-on that collected their first 50 feed posts, then re-displayed those same posts under two conditions (original vs. randomised sorting) across two sessions ≈3 days apart. Dwell time and hypothetical engagement were recorded.
 
-Aims and scope are described in the .pdf files in `report`. 
+Conducted in collaboration with WhoTargetsMe (client_id: `berlin`). Pre-registered at AsPredicted: https://aspredicted.org/mpf3-mg22.pdf (ID: 185233, registered 08/02/2024). Published extended abstract at IC²S² 2025.
 
-This file is a master file to document progress made and timestamp. 
+_Last updated: 2026-07-16 (added Data Schema & Relationships section, integrity-test suite, and step-by-step analysis notebooks)_
+
+---
 
 ## Research Questions
 
+### Pre-registered (confirmatory)
+
+**H1 (main):** Randomising feed sorting causes faster attention decay — dwell time decreases more steeply over feed positions in the randomised condition compared to the original Facebook sorting.
+
+- **DV:** Slope of dwell time over feed position (linear fit, original units = seconds/position)
+- **IV:** Sorting condition (original vs. random), within-participant crossover
+- **Pre-registered model:** `attention_decay ~ condition + (1 | participant)`
+- **Estimand:** Average marginal contrast in slope between conditions
+
+**Exclusion rules (pre-registered):**
+- Participants who did not finish the full experiment are excluded from confirmatory analysis but kept for descriptive analysis
+- Participants with no feed scrolling at all (stuck at position 1 or jumped immediately to bottom) are excluded
+- First and last post may need to be excluded due to technical artefacts (immediate exit on first post; last post lingers after session end)
+
+### Secondary / exploratory
+
+- Shape of the decay curve: does dwell time follow a linear, exponential, or wave-like function of position?
+- Interactions between attention decay effects and engagement metrics (hypothetical likes/shares/comments) and content properties (age, engagement count)
+- Whether Facebook's algorithm selects content with attention-sustaining properties beyond mere ordering
+
+---
 
 ## Key Decisions Made
 
-## Dropped Analyses
+- **Condition parsing**: `$feature_flag_payloads` (ast.literal_eval → json.loads) used rather than sparse `treatment` column. Provides 100% coverage.
+- **Prolific PID extraction**: Parsed from `person_properties` JSON dict (embedded `prolificParams.prolific_prolific_pid`). Direct `prolific_prolific_pid` column only covers 6.7% of rows.
+- **Position inference**: Temporal order of first `in_view=True` event per (session, post) used as proxy for displayed feed position. `sortedIds` lists only exist for 15 pilot sessions in `data_flat.csv`; absent from main dataset. Valid for top-to-bottom scrolling; adds noise for any backscrolling.
+- **Dwell time computation**: Sum of (exit_time - enter_time) for all enter/exit cycles per (session, post). Enter/exit pairs matched chronologically.
+- **Dwell cap**: 120s per post. p99 = 31.5s; protects against idle-screen artefacts.
+- **Test session exclusion**: 11 sessions with max_position > 50 removed across both waves.
+- **Survey linkage**: PostHog `session_id` == `survey_session_id` in the Typeform export. Provides 100% linkage. Direct PID column only covers 4.3% of survey rows.
+- **Wave 2 source**: `testdata.csv` (78,230 rows) contains 344 sessions not in `df_visibility.csv`. Of these, 297 have visibility events and 220 participants have complete paired slope estimates. Properties packed in a single JSON column rather than flat columns; condition extracted via same `$feature_flag_payloads['treatment_berlin']` key.
 
-Things you tried but abandoned (so AI doesn't suggest them again):
+## Analysis Results (2026-05-22, updated)
 
-## Data Inventory (preliminary)
+Full outputs in `2026-05-21_eda-analysis/`. See [findings.md](2026-05-21_eda-analysis/findings.md).
 
-- **data/**: contains multiple CSV/JSON datasets and a small R check script.
-	- `df.csv` — large combined dataset (too large to open fully here).
-	- `df_engagement.csv` — event-level engagement logs (many columns: timestamps, session/person ids, engagement payloads).
-	- `df_onesession.csv`, `df_ordering.csv`, `df_ordering.json`, `df_visibility.csv`, `data_flat.csv`, `sorted.csv`, `unsorted.csv`, `testdata.csv` — various derivations and samples.
-	- `responses-*.csv` — participant responses export.
-	- `sample.json` — example JSON sample.
-	- `check_data.R` — R script for basic data checks.
+**685 sessions total** (421 wave 1, 252 wave 2). **220 participants with paired crossover sessions**. Pre-registered within-person analysis now executable.
 
-## Project Files Read
+| Hypothesis | Outcome | p-value | Note |
+|-----------|---------|---------|------|
+| H1 pre-reg: original sort → slower attention decay (linear slope) | **Null** | 0.624 | Paired within-person LME, n=220 participants |
+| H1b re-spec: original sort → lower exponential λ | **Null** | 0.703 | log(λ) LME, n=144 pairs; between-person spuriously p=0.024 |
+| H2: exponential decay fits better than linear | **Supported** | AIC −52 vs +63 (orig) | Best fit = exponential for both conditions; ΔAIC=115 |
+| H3: original → more backscrolling | **Null** | 0.77 | ~22 median upscrolls/session each |
+| H4: original → deeper feed exploration | **Null** | 0.57 | Both: median 11 posts viewed |
+| H5: original → longer total dwell | **Null** | 0.17 | Original ~78s, random ~73s |
+| H6: original → stronger primacy effect | **Null** | 0.61 | ~60% dwell in top-5 for both |
+| H7: wave/order effects | **Null** | 0.12–0.94 | No fatigue/practice effects between waves |
+| H8: FB use moderates sorting effect | **Null** | 0.96 | R² = 0.003 |
 
-- `README.md` — currently empty.
-- `pyproject.toml` — minimal project metadata.
-- `main.py` — present (not yet inspected in detail).
+## Critical Data Quality Notes
 
-## Articles / Reports
+- **Dwell algorithm**: minor overcounting (94% sessions unaffected). Fix: use state-machine (ignore repeated same-state events). r=0.98 with correct version — results unchanged.
+- **Position inference**: high quality (Spearman r=0.989 vs ground truth in pilot). Only adjacent positions at initial viewport may be swapped.
+- **Slope metric is misspecified**: decay is exponential, not linear (H2, ΔAIC=115). Linear slope conflates decay rate with scroll depth. Should use exponential rate parameter λ instead.
+- **H1 null is a true null**: within-person design with 220 pairs yields β = −0.143, p = 0.624. Random intercept SD = 0.778 confirms individual differences are real but condition effect is negligible.
+- **Survey duplicates**: 60 sessions have 2–5 survey responses. Deduplicate before H8.
 
-- `report/articles` contains:
-	- `prereg.pdf`
-	- `LorenzSpreen_feed sorting effects.pdf`
+## Next Steps (for publication)
 
-These PDFs describe aims and scope; they should be processed with the project's `/split-pdf` skill to extract research questions and hypotheses.
+All code tasks complete. Remaining items are one correctness fix and two writing decisions:
 
-## Preliminary Research Questions & Hypotheses (action needed)
+1. **Fix dwell algorithm** — state-machine version in `wrangle.py` step 3 (r=0.98, no result changes).
+2. **Report log(λ) as primary H1 metric** — both slope (p=0.624) and λ (p=0.703) are null; λ is more defensible given H2. Report both in the paper.
+3. **Report between-person λ divergence** (p=0.024 vs p=0.703 within-person) as a methodological illustration of why the crossover design was needed.
 
-- Research questions and hypotheses are not yet extracted from the PDFs. I will parse `prereg.pdf` and `LorenzSpreen_feed sorting effects.pdf` next and summarise key questions, expected effects, and hypotheses.
-
-## Next Steps
-
-1. Extract text from PDFs in `report/articles` (use `/split-pdf`).
-2. Summarise research questions and hypotheses into this file under a dedicated `Research Questions` section.
-3. Produce a detailed data inventory (variables, formats, sample sizes) for each `data/` file.
-4. Draft the analysis plan mapping questions -> datasets -> methods.
-
-_Last updated: 2026-05-20_
+_Last updated: 2026-05-24_

@@ -1,0 +1,39 @@
+Facebook Feed Effects (#185233)
+Pre-registered on: 08/02/2024 05:05 AM (PT) Author(s)
+This pre-registration is currently anonymous to enable blind peer-review.
+It has one author.
+1) Have any data been collected for this study already?
+No, no data have been collected for this study yet.
+2) What's the main question being asked or hypothesis being tested in this study?
+When randomizing the sorting of content from participant's individual Facebook feed their attention they spend on the feed will decay quicker, compared
+to the original sorting.
+3) Describe the key dependent variable(s) specifying how they will be measured.
+- Distribution of hypothetical engagement (likes, shares, comments) 
+- Distribution of dwell time (measured as scrolling behaviour) over the positions
+in the sorted feed.
+- Some properties of the context (engagement numbers, age, etc...)
+4) How many and which conditions will participants be assigned to?
+Two conditions, the original Facebook feed sorting and a randomized sorting.
+We will use a within-participant design, where in a first wave participants will be randomly allocated into one of the two conditions. In a second wave,
+three days later, participants will be allocated to the exact other conditions than they were in the first wave.
+5) Specify exactly which analyses you will conduct to examine the main question/hypothesis.
+The main measurement will be the slope of attention decay measured as a linear fit of the dwell times over the feed positions. We will test if those slopes
+are different in the two conditions with random intercepts per participant, which is possible through our within-participant design. The model to test the
+main hypothesis will read in modified Wilkinson notation: attention_decay ~ condition + (1 | participant)
+We will interpret the results as the average marginal contrasts in the original units of the attention decay.
+6) Describe exactly how outliers will be defined and handled, and your precise rule(s) for excluding observations.
+We will not exclude participants, who finished the full experiment, even if they only finished the first wave (for descriptive analysis). However, if there is no
+movement in the feed at all (either staying at the first post for the whole duration or just scrolling to the bottom immediately) we will exclude those
+participants. In addition, we might need to exclude the first and the last post from all participant's data, due to technical issues, as the first post is left
+immediately and the last post might stay on screen for longer after the participants finished the experiment.
+7) How many observations will be collected or what will determine sample size? No need to justify decision, but be precise about exactly how the
+number will be determined.
+We will recruit 500 adult participants from Prolific for the 2-wave experiment.
+8) Anything else you would like to pre-register? (e.g., secondary analyses, variables collected for exploratory purposes, unusual analyses planned?)
+We have to keep big parts of the analysis exploratory, because we have no precedent in our own measurements or in the literature on the distribution of
+dwell time on a set of real content and its original sorting on Facebook. There is some literature on hypothetical content that we can lean on
+(https://arxiv.org/abs/2207.07478), but we need to have a exploratory and descriptive component in this experiment. Especially, regarding the shape of
+the decay curve or, more generally, the shape of the dwell-time distribution. Hence, we will explore other shapes, such as exponential or even wave-like
+functions to fit the data. Additionally, we will also look into possible interactions between the effects on attention decay and engagement metrics, as well
+as other context factors.
+Available at https://aspredicted.org/mpf3-mg22.pdfVersion of AsPredicted Questions: 2.00
