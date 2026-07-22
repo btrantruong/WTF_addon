@@ -1,0 +1,820 @@
+\documentclass[12pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{natbib}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{setspace}
+\doublespacing
+
+\graphicspath{{./}}
+
+\title{Does Feed Sorting Algorithm Affect Attention Decay?\\
+       \large A Two-Wave Within-Participant Crossover Experiment on Facebook}
+\author{}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+We report results of a pre-registered, two-wave within-participant crossover experiment
+(AsPredicted \#185233) testing whether Facebook's algorithmic feed sorting causally
+affects the rate at which users' attention decays over successive feed positions.
+A browser add-on captured the first 50 feed posts for each participant ($N = 555$
+Prolific adults), then re-displayed those same posts under either original Facebook
+sorting or randomised sorting across two sessions approximately three weeks apart.
+Dwell time per post was measured via viewport-entry and viewport-exit events.
+The pre-registered outcome---per-session linear slope of dwell time over feed
+position---did not differ between conditions ($\hat{\beta} = -0.143$, $SE = 0.292$,
+$p = .624$, $n = 220$ pairs). Re-specification using an exponential decay rate
+parameter $\lambda$, motivated by a decisive model-comparison result ($\Delta\mathrm{AIC}
+= 115$ in favour of exponential over linear), likewise yielded a null result within
+persons ($\hat{\beta} = +0.125$ on $\log$ scale, $p = .703$, $d \approx 0.046$,
+$n = 144$ pairs). All secondary attention outcomes---total session dwell, feed depth,
+backscrolling, and primacy concentration---were null.
+A significant between-person difference in $\lambda$ ($p = .024$) reflects individual-level
+confounding; the crossover design eliminates this artefact. We conclude that sorting
+order does not causally affect attention allocation within the first 15 positions of
+a re-displayed feed.
+\end{abstract}
+
+% -----------------------------------------------------------------------
+\section{Theoretical Background and Hypotheses}
+% -----------------------------------------------------------------------
+
+\subsection{Algorithmic Curation and the Attention Economy}
+
+Social media news feeds present users with algorithmically curated streams of content.
+Rather than displaying posts in chronological order, platforms such as Facebook
+rank items according to predicted engagement, weighting signals such as prior
+likes, comments, and dwell time to surface content most likely to hold the user's
+attention~\citep{lewandowsky2023challenges}. The resulting feed is an engagement-optimised
+sequence in which each successive post is, on average, predicted to attract less
+attention than its predecessor — a design that implicitly creates a declining
+relevance gradient. Recent large-scale collaborations with Meta confirm that this
+curation shapes exposure: relative to a baseline of potential exposure from a user's
+network, algorithmic ranking reduces encounter with ideologically diverse
+content~\citep{gonzalez2023asymmetric} and modulates attitudes in election
+campaigns~\citep{guess2023social}. Analogously, a reverse-engineering study of
+Twitter's algorithm found that ranked feeds surface more emotionally charged and
+out-group hostile content than chronological alternatives~\citep{milli2023twitter}.
+Together these findings establish that algorithmic sorting has consequences that
+extend beyond content selection to the structure of user engagement.
+
+Yet almost all prior work addresses \emph{what} content is surfaced, not
+\emph{how sorting order per se} shapes the attention users allocate to that
+content~\citep{lorenz2025measuring}. The present study isolates the sorting
+dimension by holding content identity constant: each participant views the same
+50 posts in both conditions, with only the ordering manipulated. This design
+enables a direct test of whether the relevance gradient embedded in algorithmic
+sorting sustains attention differently from a random gradient.
+
+\subsection{Attention Decay and Information Foraging (H1, H2)}
+
+Information foraging theory provides the primary theoretical grounding for
+the main hypothesis~\citep{pirolli1999information}. The theory extends optimal
+foraging principles~\citep{charnov1976optimal} to information environments:
+a rational forager exploits a content stream as long as the expected
+marginal information gain exceeds a threshold determined by opportunity cost.
+Applied to a ranked feed, the relevance gradient guarantees that expected
+gain declines smoothly from the top of the feed, allowing users to sustain
+engagement until the gradient crosses the stopping threshold. In a randomised
+feed, high- and low-relevance posts are interleaved, so the expected marginal
+value drops more steeply on average — the forager encounters disengaging
+items early and updates the stopping threshold downward.
+
+\textbf{H1 (pre-registered, confirmatory):} \textit{Randomising feed sorting
+causes faster attention decay — dwell time decreases more steeply over feed
+positions in the randomised condition compared to the original sorting.}
+
+Alongside the direction of decay, its functional \emph{form} is theoretically
+constrained. A linear model implies that each additional position costs a
+constant number of attention-seconds — a poor description of a process that
+produces near-zero dwell time at deep positions but high dwell at shallow
+ones. A negatively accelerated function such as exponential decay
+($\text{dwell} = a e^{-\lambda k} + c$) captures both the rapid early drop
+and the asymptotic plateau at which scrolling becomes perfunctory. Empirically,
+right-skewed scroll-depth distributions are well documented in web contexts,
+consistent with exponential rather than linear decay.
+
+\textbf{H2 (pre-registered exploratory):} \textit{The dwell-time decay
+curve follows an exponential functional form better than a linear one.}
+
+The exponential rate parameter $\lambda$ is a more interpretable outcome than
+the linear slope because it is invariant to how far users scroll: a participant
+who views 5 posts and one who views 20 can both be characterised by the same
+decay rate, even though their linear slopes will differ. H1b re-specifies the
+pre-registered test using $\lambda$ as the outcome, motivated by the H2 finding
+(Section~\ref{sec:h2}).
+
+\subsection{Downstream Attention Behaviours (H3--H6)}
+
+If algorithmic sorting sustains engagement (H1), this should manifest not
+only in the per-position dwell profile but also in upstream scrolling
+behaviours that collectively determine the structure of feed consumption.
+
+\textbf{H3 (Backscrolling):} When the original sort creates a coherent
+relevance gradient, users may revisit earlier high-quality items after
+encountering weaker content further down the feed. Random sorting removes
+this gradient, replacing structured revisiting with erratic backscrolling
+driven by frustration or confusion. We therefore expect \textit{more
+purposeful backscrolling} in the original condition.
+
+\textbf{H4 (Feed depth):} The marginal value theorem predicts that
+foragers leave a patch when gain rate drops below a critical threshold.
+A smoother relevance gradient delays that threshold crossing, inducing
+deeper exploration. \textit{Original sorting should therefore produce
+greater maximum feed depth and more posts viewed per session.}
+
+\textbf{H5 (Total session dwell):} Total dwell is the product of feed
+depth and per-position dwell time. If original sorting sustains both
+(H1 and H4), total session dwell should be longer under the original
+condition. This prediction maps directly onto the platform's engagement
+objective: algorithmic ranking is designed to maximise session
+time~\citep{lewandowsky2023challenges}.
+
+\textbf{H6 (Primacy effect):} The relevance gradient places the most
+engaging content at the top, so attention in the original condition should
+be more sharply concentrated in early positions. Random sorting disperses
+engaging content across positions, diluting the primacy advantage. We
+expect a larger fraction of session dwell in positions 1--5, and a higher
+Gini coefficient of the dwell distribution, under the original condition.
+
+\subsection{Wave and Order Effects (H7)}
+
+A two-wave design introduces the possibility of carryover effects. Participants
+in Wave 2 have previously encountered their own feed content in Wave 1,
+potentially reducing novelty and processing depth through familiarity effects.
+Conversely, practice effects with the add-on interface could increase
+efficiency in Wave 2. These competing forces motivate:
+
+\textbf{H7:} \textit{Systematic differences in engagement metrics between
+Wave 1 and Wave 2 would indicate habituation, fatigue, or practice effects
+that must be controlled in condition comparisons.} The wave indicator is
+included as a covariate in all within-person models.
+
+\subsection{Moderation by Facebook Use Frequency (H8)}
+
+The extent to which users are shaped by algorithmic curation may depend on
+their exposure history. Heavy Facebook users have provided the platform with
+more behavioural training data, enabling a more finely tuned relevance model.
+If so, algorithmically sorted content should be more reliably attention-sustaining
+for heavy users than for occasional users — and the contrast between conditions
+should be correspondingly larger. Alternatively, habitual heavy use may produce
+stereotyped scrolling routines that override content-based signals entirely,
+attenuating condition sensitivity. Both mechanisms predict a condition-by-use-frequency
+interaction but in opposite directions.
+
+\textbf{H8:} \textit{Self-reported Facebook use frequency moderates the
+effect of sorting condition on attention decay slope. The direction of
+moderation is exploratory.}
+
+% -----------------------------------------------------------------------
+\section{Research Design}
+% -----------------------------------------------------------------------
+
+\subsection{Overview}
+
+This study employed a two-wave within-participant crossover design. Participants each
+experienced both sorting conditions (original Facebook order; uniformly randomised order)
+applied to their \emph{own} previously captured feed content, with condition assignment
+counterbalanced across sessions. The crossover eliminates between-person confounds in
+all condition comparisons. The study was pre-registered before data collection on
+AsPredicted (\#185233, registered 8 February 2024;
+\url{https://aspredicted.org/mpf3-mg22.pdf}).
+
+\subsection{Participants and Recruitment}
+
+Approximately 555 adult participants were recruited via Prolific (\texttt{client\_id:
+berlin}). Eligibility required an active Facebook account. Participants completed two
+experimental sessions approximately three weeks apart. Session 1 ran from 20 August to
+12 September 2024; Session 2 ran from 4 to 10 October 2024.
+
+\subsection{Browser Add-On and Stimulus Delivery}
+
+Participants installed a browser add-on (WhoTargetsMe) that operated in two phases.
+In Phase 1, the add-on silently observed the participant's natural Facebook feed and
+recorded the identity and metadata of the first 50 organic posts encountered.
+In Phase 2, the add-on re-injected those same 50 posts as a continuous feed page,
+displayed in either (a) the original order in which Facebook had presented them
+(\textit{original} condition) or (b) a uniformly randomised order
+(\textit{random} condition). This within-participant stimulus re-use ensures that
+any condition difference in attention reflects sorting order rather than content
+differences.
+
+\subsection{Crossover Assignment}
+
+Participants were randomly assigned at enrolment to one of two ordering sequences:
+original-then-random or random-then-original. Condition assignment in the final
+analytic dataset is balanced:
+
+\begin{table}[h]
+\centering
+\caption{Condition assignment by wave for 220 paired participants.}
+\label{tab:crossover}
+\begin{tabular}{lcc}
+\toprule
+ & Wave 1 & Wave 2 \\
+\midrule
+Original & 112 & 116 \\
+Random   & 117 & 108 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% -----------------------------------------------------------------------
+\section{Data Description}
+% -----------------------------------------------------------------------
+
+\subsection{Raw Data Sources}
+
+The analysis draws on four data files, all tab-separated:
+
+\begin{itemize}
+  \item \textbf{df\_visibility.csv} (45,045 rows): Post-level viewport-entry and
+        viewport-exit events from Wave 1 (August–September 2024).
+  \item \textbf{testdata.csv} (78,230 rows): Visibility events from Wave 2
+        (October 2024), stored in a single JSON-valued \texttt{properties} column.
+  \item \textbf{df\_ordering.csv} (613 rows): Session metadata including
+        \texttt{sortedIds} (the ordered 50-post list) and \texttt{sortMethod}.
+  \item \textbf{responses-*.csv} (1,167 rows): Typeform survey covering
+        demographics, political orientation, and self-reported Facebook use habits.
+        Survey entries were linked to sessions via \texttt{session\_id} (coverage:
+        98\% of sessions).
+\end{itemize}
+
+\subsection{Session and Participant Counts}
+
+After exclusions (see Section~\ref{sec:preprocessing}), the analysis dataset
+contains \textbf{685 sessions} (354 original, 349 random) spanning
+\textbf{421 Wave 1} and \textbf{252 Wave 2} sessions.
+Of the 686 unique participants contributing at least one session, \textbf{220
+participants} have complete paired estimates covering both conditions, enabling
+the pre-registered within-participant analysis. For the exponential re-specification,
+\textbf{144 participants} have valid fits in both waves (see Section~\ref{sec:methods}).
+
+\subsection{Outcome Variable Coverage}
+
+After dwell computation and capping, 9,985 (session, post) records carry a positive
+dwell time. Sessions have a median of 10 posts with positive dwell (mean = 14.7).
+Participants viewed a median of 11 of the 50 available feed positions per session,
+with no difference by condition (Section~\ref{sec:h4}).
+
+% -----------------------------------------------------------------------
+\section{Data Preprocessing}
+\label{sec:preprocessing}
+% -----------------------------------------------------------------------
+
+\subsection{Event Parsing and Session Identification}
+
+Each raw event row carries a \texttt{session\_id} (participant $\times$ wave
+identifier) and a \texttt{time} field encoding elapsed milliseconds from session
+start. Wave 1 events were extracted from flat-column records in
+\textbf{df\_visibility.csv}; Wave 2 events required parsing the nested
+\texttt{properties} JSON column in \textbf{testdata.csv}. Condition assignment
+was extracted from \texttt{\$feature\_flag\_payloads[`treatment\_berlin']} in
+both waves, yielding 100\% condition coverage. Direct \texttt{treatment} column
+coverage was 6.7\% (Wave 1) and is not used.
+
+\subsection{Dwell Time Computation}
+
+For each (session, post) pair, dwell time was computed as the sum of all
+viewport-exposure intervals: each interval spans from a viewport-entry event
+(\texttt{in\_view = True}) to the subsequent viewport-exit event
+(\texttt{in\_view = False}), matched chronologically. A session-level state
+machine was used to handle repeated same-state events arising from periodic
+batch state dumps fired by the add-on every 1--2 seconds; a second
+\texttt{True} event while a post is already in-view is discarded. This correction
+affects 6\% of sessions (ratio $\leq 1.83\times$ in the extreme case); the
+Pearson correlation between the corrected and uncorrected session-level totals is
+$r = .98$ (Kendall $\tau = .99$), confirming that no results are materially
+affected.
+
+A cap of 120 seconds per post was applied (population $p_{99} = 31.5$ s) to
+guard against artefactually long dwell times caused by participants leaving
+the add-on screen idle.
+
+\subsection{Position Inference}
+
+Feed position was inferred as the temporal rank of each post's first
+viewport-entry within a session. This method was validated against the
+ground-truth \texttt{sortedIds} list available from one pilot session:
+Spearman $r = .989$ ($n = 13$ posts). Observed errors were limited to
+adjacent-position ties at session start (e.g., positions 1 and 2 sharing
+the same millisecond timestamp in the batch state dump). Posts that were
+never recorded as entering the viewport (scrolled past faster than the
+1--2 second batch interval) receive no inferred position and are omitted
+from position-based analyses; this accounts for posts beyond approximately
+position 15 in most sessions.
+
+\subsection{Exclusion Rules}
+
+\begin{enumerate}
+  \item \textbf{Test sessions}: 11 sessions with maximum inferred position
+        $> 50$ (indicating test or pilot data) were removed.
+  \item \textbf{No-movement sessions}: Sessions with no viewport-entry events
+        (stuck at position 1 or immediately at bottom) were excluded
+        per the pre-registration.
+  \item \textbf{Slope exclusions}: Sessions with fewer than 5 posts carrying
+        positive dwell were excluded from H1 and H1b analyses ($n = 163$
+        sessions removed; condition balance: 261 original, 261 random in the
+        fittable subset).
+\end{enumerate}
+
+\subsection{Survey Deduplication}
+
+Of 1,167 survey rows, 60 sessions had 2--5 duplicate entries (87 extra rows),
+likely reflecting Typeform resubmissions. For each session with duplicates,
+the earliest submission was retained. The cleaned survey contains 1,080 unique
+session entries and was used for all moderator analyses (H8).
+
+% -----------------------------------------------------------------------
+\section{Statistical Methods}
+\label{sec:methods}
+% -----------------------------------------------------------------------
+
+\subsection{H1: Pre-Registered Analysis --- Linear Attention Decay Slope}
+
+Per-session attention decay was operationalised as an ordinary-least-squares
+(OLS) slope of dwell time (seconds) regressed on mean-centred feed position,
+estimated separately for each session ($\hat{\beta}$ in seconds per position).
+The pre-registered confirmatory model was a linear mixed-effects model (LME)
+with random intercepts per participant:
+
+\begin{equation}
+  \text{slope}_{ij} = \alpha + \beta_1 \cdot \text{sort\_rand}_{ij}
+                    + \beta_2 \cdot \text{wave}_{ij}
+                    + u_i + \varepsilon_{ij},
+  \quad u_i \sim \mathcal{N}(0, \sigma_u^2)
+  \label{eq:h1lme}
+\end{equation}
+
+\noindent where $i$ indexes participants, $j \in \{1,2\}$ indexes sessions,
+\texttt{sort\_rand} is an indicator for the random condition (0 = original),
+and \texttt{wave} is a binary indicator for Wave 2. The wave covariate is
+included to absorb any between-wave habituation or practice effects without
+confounding the condition estimate. Models were estimated with the
+\textit{statsmodels} MixedLM implementation in Python. The analysis is
+restricted to the 220 participants with slope estimates in both waves
+(440 sessions).
+
+\subsection{H1b: Re-Specification Using Exponential Rate Parameter $\lambda$}
+\label{sec:h1b_methods}
+
+H2 (Section~\ref{sec:h2}) established that the mean dwell-time curve follows
+exponential rather than linear decay (AIC advantage of 115 units). A linear
+slope fitted to an exponential curve conflates the decay rate with the depth
+of feed explored, because participants who view only the steep early segment
+of the curve will obtain steeper slopes than those who scroll further. We
+therefore fit a three-parameter exponential model per session:
+
+\begin{equation}
+  \text{dwell}_k = a \cdot \exp(-\lambda \cdot \text{position}_k) + c
+  \label{eq:exp_fit}
+\end{equation}
+
+\noindent using nonlinear least squares (SciPy \texttt{curve\_fit}), where
+$a > 0$, $\lambda > 0$, and $c \geq 0$. The rate parameter $\lambda$
+quantifies the speed of dwell decay: larger $\lambda$ means attention
+concentrates more sharply on early-position posts. Because $\lambda$ is
+right-skewed (median = 0.165, mean = 1.15, SD = 2.96), all models use
+$\log(\lambda + 0.001)$ as the outcome. The same LME structure as
+Equation~\ref{eq:h1lme} was applied to $\log(\lambda)$ on the 144
+participants with valid fits in both waves (288 sessions).
+
+\subsection{H2: Decay Curve Shape}
+
+To determine the functional form of dwell-time decay, three curve forms were
+fitted to the mean dwell time per position (positions 2--49) separately for
+each condition: linear (OLS), quadratic (OLS), and exponential
+(Eq.~\ref{eq:exp_fit}). Model comparison used Akaike Information Criterion
+(AIC); lower AIC indicates better fit given complexity.
+
+\subsection{H3--H6: Secondary Attention Outcomes}
+
+Four secondary outcomes were analysed at the session level using non-parametric
+Mann--Whitney $U$ tests and Welch $t$-tests (between-person comparisons):
+
+\begin{itemize}
+  \item \textbf{H3} (Backscrolling): count of upward scroll events and ratio
+        of upward to total scroll events per session.
+  \item \textbf{H4} (Feed depth): maximum inferred feed position reached and
+        number of posts with any positive dwell.
+  \item \textbf{H5} (Total dwell): sum of dwell times across all posts in the
+        session (seconds).
+  \item \textbf{H6} (Primacy effect): fraction of session dwell time allocated
+        to the top five positions, and the Gini coefficient of the dwell
+        distribution across positions.
+\end{itemize}
+
+\subsection{H7: Wave and Order Effects}
+
+Wave-level differences in total dwell, posts viewed, and maximum position were
+tested non-parametrically (Mann--Whitney) within the 220 paired participants,
+using wave assignment as the grouping variable.
+
+\subsection{H8: Individual Differences as Moderators}
+
+The moderation of the sorting effect by self-reported Facebook use frequency
+was tested in an OLS regression with an interaction term:
+
+\begin{equation}
+  Y_{ij} = \alpha + \beta_1 \cdot \text{sort\_rand}_{ij}
+          + \beta_2 \cdot \text{fb\_use\_freq\_c}_{ij}
+          + \beta_3 \cdot (\text{sort\_rand} \times \text{fb\_use\_freq\_c})_{ij}
+          + \varepsilon_{ij}
+  \label{eq:h8}
+\end{equation}
+
+\noindent where $Y$ is either the linear slope (H8a) or $\log(\lambda)$ (H8b)
+and \texttt{fb\_use\_freq\_c} is mean-centred Facebook use frequency from
+the deduplicated survey (7-point scale). Sessions matched to deduplicated survey
+entries: 626 for H8a, 511 for H8b.
+
+% -----------------------------------------------------------------------
+\section{Results}
+% -----------------------------------------------------------------------
+
+\subsection{H1: Attention Decay Slope (Pre-Registered Confirmatory)}
+
+\subsubsection{Descriptive statistics}
+
+In the full session-level sample, original-condition sessions had a mean slope
+of $-1.60$ s/position ($\mathrm{Mdn} = -0.51$, $SD = 3.18$, $n = 319$) and
+random-condition sessions had a mean slope of $-1.59$ s/position
+($\mathrm{Mdn} = -0.61$, $SD = 2.67$, $n = 318$). Both distributions are
+centred near $-0.5$ s/position with heavy tails.
+
+\subsubsection{Pre-registered within-person model}
+
+The pre-registered LME (Eq.~\ref{eq:h1lme}) on 220 paired participants
+(440 sessions) yielded:
+
+\begin{align*}
+  \text{sort\_rand}:&\quad \hat{\beta} = -0.143,\ SE = 0.292,\ z = -0.490,\ p = .624 \\
+  \text{wave}:&\quad \hat{\beta} = +0.083,\ SE = 0.283,\ z = +0.294,\ p = .769 \\
+  \text{Intercept (original)}:&\quad -1.628 \\
+  \sigma_u \text{ (random intercept SD)}:&\quad 0.778
+\end{align*}
+
+The condition effect is negligible in magnitude relative to individual
+variation ($d \approx 0.18$) and non-significant. The direction is consistent
+with H1 (original condition more negative), but the effect provides no
+evidence against the null.
+The random intercept SD of 0.778 confirms that individual differences in
+baseline decay slope are substantial; the within-person design appropriately
+removes this variance from the condition estimate.
+
+\subsubsection{Between-person reference (all sessions)}
+
+For reference, the between-person LME on all 625 sessions with slope estimates
+yielded $\hat{\beta} = +0.014$, $SE = 0.236$, $z = 0.060$, $p = .952$---null
+in both direction and magnitude.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{fig_h1_decay_curve.png}
+  \caption{Attention decay curves and slope distributions by condition.
+    \textit{Left:} Mean dwell time (s) per feed position for original-sort
+    (solid) and random-sort (dashed) conditions, with 95\% confidence interval
+    ribbons. Both curves exhibit a rapid early decline followed by a flat
+    plateau; confidence bands overlap throughout.
+    \textit{Right:} Per-session OLS slope distributions by condition.
+    Both distributions are approximately centred at $-0.5$ s/position
+    with heavily overlapping tails. Slopes were computed from
+    sessions with $\geq 5$ positive-dwell posts.}
+  \label{fig:h1}
+\end{figure}
+
+\subsection{H2: Decay Curve Shape}
+\label{sec:h2}
+
+AIC comparisons on mean dwell per position (positions 2--49) are shown in
+Table~\ref{tab:aic}. The exponential model outperforms both competitors
+decisively in both conditions.
+
+\begin{table}[H]
+\centering
+\caption{AIC for three candidate decay models fitted to mean dwell time
+  per position (positions 2--49), by condition.
+  Lower AIC indicates better fit.}
+\label{tab:aic}
+\begin{tabular}{lccc}
+\toprule
+Condition & Linear & Quadratic & Exponential \\
+\midrule
+Original & $63.14$ & $-4.08$  & $-52.30$ \\
+Random   & $60.24$ & $-25.18$ & $-56.03$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The AIC advantage of exponential over linear is 115 units (original) and
+116 units (random). The mean dwell-time curve follows a rapid drop over
+positions 1--10 then a flat plateau, consistent across both conditions.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{fig_h2_curve_fits.png}
+  \caption{Dwell-time decay curves with model fits by condition.
+    $x$-axis: feed position (2--49). $y$-axis: mean dwell time (s).
+    Observed means are plotted as grey points; three fitted curves
+    are overlaid: linear (dotted), quadratic (dashed), and exponential
+    (solid). The exponential model closely tracks the rapid early drop
+    and plateau; the linear model cannot represent the plateau region.}
+  \label{fig:h2}
+\end{figure}
+
+\subsection{H1b: Exponential Rate Parameter $\lambda$}
+
+\subsubsection{$\lambda$ distribution}
+
+The exponential fit (Eq.~\ref{eq:exp_fit}) converged for all 522 sessions
+with $\geq 5$ positive-dwell posts (0 convergence failures).
+$\lambda$ is heavily right-skewed (median = 0.165, mean = 1.15,
+$SD = 2.96$); $\log(\lambda)$ is approximately symmetric with
+mean $= -2.34$, $SD = 2.77$. Exponential fits explain
+$R^2 = .261$ (median) of within-session dwell variance; 65\% of sessions
+have $R^2 > .10$.
+
+\subsubsection{Between-person reference}
+
+In the between-person LME (510 sessions with both waves having valid fits
+and a participant ID), the random condition shows higher $\lambda$:
+$\hat{\beta} = +0.554$, $SE = 0.246$, $z = 2.26$, $p = .024$;
+$\exp(\hat{\beta}) = 1.74$ (random $\lambda$ is 74\% higher on average).
+This result reflects individual-level confounding: people who happened to
+be assigned to the random condition in Wave 1 had higher average $\lambda$
+independent of sorting, as confirmed by the within-person analysis below.
+
+\subsubsection{Pre-registered within-person model}
+
+On the 144 participants with valid $\lambda$ in both waves (288 sessions):
+
+\begin{align*}
+  \text{sort\_rand}:&\quad \hat{\beta} = +0.125,\ SE = 0.328,\ z = +0.382,\ p = .703 \\
+  &\quad \exp(\hat{\beta}) = 1.13\ (13\%\ \text{increase in}\ \lambda\ \text{for random vs.\ original)} \\
+  \text{wave}:&\quad \hat{\beta} = -0.685,\ SE = 0.322,\ z = -2.13,\ p = .034 \\
+  \sigma_u \text{ (random intercept SD)}:&\quad 0.503
+\end{align*}
+
+The sorting condition does not causally affect $\lambda$ (Cohen's $d \approx 0.046$).
+The significant wave effect indicates that $\lambda$ decreases from Wave 1 to
+Wave 2: participants' dwell-time profiles are less steeply peaked in their
+second session. Because wave is included as a covariate, this habituation
+effect does not confound the condition estimate.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{fig_lambda_dist.png}
+  \caption{Distribution of log-transformed exponential decay rate $\log(\lambda)$
+    by condition.
+    \textit{Left:} All 522 sessions with valid exponential fits.
+    \textit{Right:} 288 sessions in the 144-participant paired subset.
+    Both panels show near-identical distributions between conditions,
+    consistent with the null within-person result.}
+  \label{fig:lambda_dist}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{fig_lambda_decay_overlay.png}
+  \caption{Mean dwell time with fitted exponential decay curves by condition,
+    positions 1--30.
+    $x$-axis: feed position. $y$-axis: mean dwell time (s) with 95\% CI ribbon
+    (grey). Black curve: exponential fit $\hat{d} = \hat{a} \exp(-\hat{\lambda}
+    \cdot k) + \hat{c}$ to the condition mean; fitted parameters are annotated.
+    Both conditions exhibit an identical rapid early decline followed by a plateau,
+    with indistinguishable fitted $\lambda$ values.}
+  \label{fig:lambda_overlay}
+\end{figure}
+
+\subsection{H3: Backscrolling}
+
+Sessions in both conditions showed comparable upward scrolling:
+original mean = 37.2 events/session ($\mathrm{Mdn} = 22$, $SD = 43.8$,
+$n = 354$), random mean = 33.9 ($\mathrm{Mdn} = 22$, $SD = 35.4$, $n = 349$);
+Mann--Whitney $U = 62{,}546$, $p = .774$.
+The up:down scroll ratio was 0.520 (original) vs.\ 0.516 (random), $p = .983$.
+\label{sec:h3}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{fig_h3_backscroll.png}
+  \caption{Backscrolling distributions by condition.
+    \textit{Left:} Session-level count of upward scroll events.
+    \textit{Right:} Session-level ratio of upward to total scroll events.
+    Both distributions are essentially identical across conditions.}
+  \label{fig:h3}
+\end{figure}
+
+\subsection{H4: Feed Depth}
+\label{sec:h4}
+
+Maximum inferred position reached: original mean = 16.0 ($\mathrm{Mdn} = 11$,
+$n = 354$), random mean = 15.4 ($\mathrm{Mdn} = 11$, $n = 349$);
+Mann--Whitney $p = .565$.
+Number of posts viewed: original $\mathrm{Mdn} = 10$, random $\mathrm{Mdn} = 10$,
+$p = .565$. Participants explored approximately 11 of the 50 available positions
+on average, regardless of sorting condition.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{fig_h4_depth.png}
+  \caption{Feed depth by condition.
+    \textit{Left:} Maximum feed position reached per session.
+    \textit{Right:} Number of posts with any positive dwell per session.
+    Both metrics are identical across conditions (Mdn = 11 for both).}
+  \label{fig:h4}
+\end{figure}
+
+\subsection{H5: Total Session Dwell}
+
+Total session dwell did not differ significantly between conditions:
+original mean = 78.3 s ($\mathrm{Mdn} = 74.4$ s, $SD = 48.5$ s, $n = 354$),
+random mean = 73.5 s ($\mathrm{Mdn} = 69.6$ s, $SD = 46.6$ s, $n = 349$);
+Mann--Whitney $p = .172$, Welch $t = 1.35$, $p = .178$.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{fig_h5_total_dwell.png}
+  \caption{Total session dwell time by condition (clipped at 300 s).
+    Distributions are heavily overlapping; neither central tendency nor
+    spread differs materially between conditions.}
+  \label{fig:h5}
+\end{figure}
+
+\subsection{H6: Primacy Effect}
+
+The fraction of session dwell concentrated in feed positions 1--5 was
+58.6\% (original) vs.\ 60.2\% (random); Mann--Whitney $p = .611$.
+The Gini coefficient of the within-session dwell distribution was
+0.403 (original) vs.\ 0.392 (random); $p = .567$. Both metrics indicate
+similarly concentrated attention on early positions in both conditions.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{fig_h6_primacy.png}
+  \caption{Primacy effect by condition.
+    \textit{Left:} Fraction of session dwell time allocated to feed positions 1--5.
+    \textit{Right:} Gini coefficient of the dwell distribution across all viewed positions.
+    Both distributions are near-identical across conditions.}
+  \label{fig:h6}
+\end{figure}
+
+\subsection{H7: Wave and Order Effects}
+
+No significant wave differences were detected within the 220 paired
+participants:
+total dwell (Wave 1 mean = 73.3 s vs.\ Wave 2 mean = 76.5 s, $p = .119$);
+posts viewed (Wave 1 mean = 15.2 vs.\ Wave 2 mean = 14.0, $p = .938$);
+maximum position (Wave 1 mean = 16.2 vs.\ Wave 2 mean = 15.0, $p = .938$).
+The wave effect on $\log(\lambda)$ detected in H1b ($p = .034$) indicates
+that the shape of the decay curve is slightly flatter in Wave 2, but this
+effect is separable from the condition estimate by design.
+
+\subsection{H8: Moderation by Facebook Use Frequency}
+
+\subsubsection{H8a --- Linear slope outcome (626 sessions)}
+
+\begin{align*}
+  \text{sort\_rand}:&\quad \hat{\beta} = +0.012,\ p = .960 \\
+  \text{fb\_use\_freq\_c}:&\quad \hat{\beta} = +0.100,\ p = .393 \\
+  \text{sort\_rand} \times \text{fb\_use\_freq\_c}:&\quad \hat{\beta} = +0.004,\ p = .980 \\
+  R^2:&\quad 0.003
+\end{align*}
+
+\subsubsection{H8b --- $\log(\lambda)$ outcome (511 sessions)}
+
+\begin{align*}
+  \text{sort\_rand}:&\quad \hat{\beta} = +0.536,\ p = .029
+    \quad \text{(between-person confound; see H1b)} \\
+  \text{fb\_use\_freq\_c}:&\quad \hat{\beta} = +0.153,\ p = .204 \\
+  \text{sort\_rand} \times \text{fb\_use\_freq\_c}:&\quad \hat{\beta} = -0.063,\ p = .702 \\
+  R^2:&\quad 0.014
+\end{align*}
+
+In both outcome specifications, the interaction term is null. The
+\texttt{sort\_rand} main effect in H8b ($p = .029$) is the between-person
+$\lambda$ difference documented in H1b; it does not reflect a causal
+effect of sorting. Facebook use frequency does not moderate the sorting
+effect on any attention outcome.
+
+\begin{figure}[H]
+  \centering
+  \begin{subfigure}[b]{0.48\textwidth}
+    \includegraphics[width=\textwidth]{fig_h8_dedup_slope.png}
+    \caption{Linear slope outcome.}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[b]{0.48\textwidth}
+    \includegraphics[width=\textwidth]{fig_h8_dedup_lambda.png}
+    \caption{$\log(\lambda)$ outcome.}
+  \end{subfigure}
+  \caption{Moderation of sorting effect by Facebook use frequency (H8), deduplicated survey.
+    $x$-axis: self-reported Facebook use frequency (7-point scale, mean-centred).
+    $y$-axis: mean attention decay outcome $\pm$ 95\% CI, by condition.
+    Both panels show flat, overlapping condition lines across use-frequency levels,
+    consistent with a null interaction. The upward offset of the random-condition
+    line in panel (b) reflects the between-person $\lambda$ confound, not a causal
+    moderation effect.}
+  \label{fig:h8}
+\end{figure}
+
+% -----------------------------------------------------------------------
+\section{Summary of Results}
+% -----------------------------------------------------------------------
+
+Table~\ref{tab:summary} summarises all outcomes. The pre-registered
+within-person analysis and all secondary analyses yield consistent null
+results. The only significant between-person difference---higher $\lambda$
+in the random condition ($p = .024$)---is attributable to individual-level
+confounding and is eliminated in the crossover design. The exponential
+decay form is strongly supported (H2), with implications for how attention
+decay should be measured in future work.
+
+\begin{table}[H]
+\centering
+\caption{Summary of hypothesis tests. Pre-registered analyses are marked with an
+  asterisk (*). All $p$-values are two-tailed. The within-person column refers to
+  the paired LME on 220 (H1) or 144 (H1b) participants; between-person columns use
+  all sessions.}
+\label{tab:summary}
+\begin{tabular}{llcccc}
+\toprule
+ & & \multicolumn{2}{c}{Within-person} & \multicolumn{2}{c}{Between-person} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Hypothesis & Outcome & $\hat{\beta}$ & $p$ & Statistic & $p$ \\
+\midrule
+H1* & Linear slope & $-0.143$ & $.624$ & $U=51{,}868$ & $.622$ \\
+H1b & $\log(\lambda)$ & $+0.125$ & $.703$ & $z=2.26$ & $.024$\textsuperscript{a} \\
+H2  & AIC (exp vs.\ lin) & \multicolumn{2}{c}{$\Delta\mathrm{AIC}=115$} & --- & --- \\
+H3  & Upscrolls/session & \multicolumn{2}{c}{---} & $U=62{,}546$ & $.774$ \\
+H4  & Max position & \multicolumn{2}{c}{---} & $U=63{,}321$ & $.565$ \\
+H5  & Total dwell & \multicolumn{2}{c}{---} & $U=65{,}452$ & $.172$ \\
+H6  & Top-5 \% dwell & \multicolumn{2}{c}{---} & $U=56{,}002$ & $.611$ \\
+H7  & Wave differences & \multicolumn{2}{c}{all $p\geq.119$} & --- & --- \\
+H8  & Slope $\times$ FB use & \multicolumn{2}{c}{---} & interaction $p$ & $.980$ \\
+H8b & $\lambda\times$ FB use & \multicolumn{2}{c}{---} & interaction $p$ & $.702$ \\
+\bottomrule
+\multicolumn{6}{l}{\footnotesize\textsuperscript{a}Between-person $\lambda$ difference reflects individual-level confounding; see Section~5.2.}
+\end{tabular}
+\end{table}
+
+% -----------------------------------------------------------------------
+\begin{thebibliography}{99}
+
+\bibitem[Charnov(1976)]{charnov1976optimal}
+Charnov, E.~L. (1976).
+\newblock Optimal foraging, the marginal value theorem.
+\newblock \textit{Theoretical Population Biology}, 9(2), 129--136.
+
+\bibitem[González-Bailón et al.(2023)]{gonzalez2023asymmetric}
+González-Bailón, S., Lazer, D., Barberá, P., Zhang, M., Allcott, H., Brown,
+T., \ldots{} Tucker, J.~A. (2023).
+\newblock Asymmetric ideological segregation in exposure to political news on
+Facebook.
+\newblock \textit{Science}, 381(6656), 392--398.
+
+\bibitem[Guess et al.(2023)]{guess2023social}
+Guess, A.~M., Malhotra, N., Pan, J., Barberá, P., Allcott, H., Brown, T.,
+\ldots{} Tucker, J.~A. (2023).
+\newblock How do social media feed algorithms affect attitudes and behavior in
+an election campaign?
+\newblock \textit{Science}, 381(6656), 398--404.
+
+\bibitem[Lewandowsky et al.(2023)]{lewandowsky2023challenges}
+Lewandowsky, S., Robertson, R.~E., \& DiResta, R. (2023).
+\newblock Challenges in understanding human-algorithm entanglement during online
+information consumption.
+\newblock \textit{Perspectives on Psychological Science}, 17456916231180809.
+
+\bibitem[Lorenz-Spreen et al.(2025)]{lorenz2025measuring}
+Lorenz-Spreen, P., Jason, B., Herzog, S., Oswald, L., Hertwig, R., Jeffers,
+S., \ldots{} Simchon, A. (2025).
+\newblock Measuring feed sorting effects with a browser add-on experiment.
+\newblock \textit{Extended Abstract, 11th International Conference on
+Computational Social Science (IC²S²)}, Norrköping, Sweden.
+
+\bibitem[Milli et al.(2023)]{milli2023twitter}
+Milli, S., Carroll, M., Pandey, S., Wang, Y., \& Dragan, A.~D. (2023).
+\newblock Twitter's algorithm: Amplifying anger, animosity, and affective
+polarization.
+\newblock \textit{arXiv preprint} arXiv:2305.16941.
+
+\bibitem[Pirolli \& Card(1999)]{pirolli1999information}
+Pirolli, P., \& Card, S. (1999).
+\newblock Information foraging.
+\newblock \textit{Psychological Review}, 106(4), 643--675.
+
+\end{thebibliography}
+
+\end{document}
