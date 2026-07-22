@@ -1,0 +1,171 @@
+[
+  {
+    "group": "T1 session/participant counts",
+    "name": "testdata new sessions (wave-2 source)",
+    "passed": true,
+    "observed": 344,
+    "expected": 344,
+    "detail": "sessions in testdata.csv absent from df_visibility.csv"
+  },
+  {
+    "group": "T1 session/participant counts",
+    "name": "wrangled_sessions total sessions",
+    "passed": true,
+    "observed": 685,
+    "expected": 685,
+    "detail": ""
+  },
+  {
+    "group": "T1 session/participant counts",
+    "name": "wave-1 sessions",
+    "passed": true,
+    "observed": 421,
+    "expected": 421,
+    "detail": "full wave dist: {1.0: 421, 2.0: 252, nan: 12}"
+  },
+  {
+    "group": "T1 session/participant counts",
+    "name": "wave-2 sessions",
+    "passed": true,
+    "observed": 252,
+    "expected": 252,
+    "detail": ""
+  },
+  {
+    "group": "T1 session/participant counts",
+    "name": "paired participants (>=2 sessions)",
+    "passed": true,
+    "observed": 252,
+    "expected": 252,
+    "detail": "should equal wave-2 session count (every wave-2 pairs with wave-1); the 220 slope-paired subset is a downstream analysis filter"
+  },
+  {
+    "group": "T1 session/participant counts",
+    "name": "paired participants == wave-2 session count",
+    "passed": true,
+    "observed": [
+      252,
+      252
+    ],
+    "expected": "equal",
+    "detail": ""
+  },
+  {
+    "group": "T2 event volume",
+    "name": "df_visibility rows == df.csv visibility events",
+    "passed": true,
+    "observed": [
+      45045,
+      45045
+    ],
+    "expected": "equal",
+    "detail": "df_visibility should be exactly the usm-post-visibility subset"
+  },
+  {
+    "group": "T2 event volume",
+    "name": "median visibility events / session plausible",
+    "passed": true,
+    "observed": 73,
+    "expected": "10..1000",
+    "detail": "min=25, max=1494, zero-event sessions=0"
+  },
+  {
+    "group": "T3 posts vs session length",
+    "name": "median posts viewed / session plausible",
+    "passed": true,
+    "observed": 10.0,
+    "expected": "5..25",
+    "detail": ""
+  },
+  {
+    "group": "T3 posts vs session length",
+    "name": "no session exceeds 50 posts (post-exclusion)",
+    "passed": true,
+    "observed": 48.0,
+    "expected": "<= 50",
+    "detail": ""
+  },
+  {
+    "group": "T3 posts vs session length",
+    "name": "dwell cap respected",
+    "passed": true,
+    "observed": 120.0,
+    "expected": "<= 120.0",
+    "detail": ""
+  },
+  {
+    "group": "T3 posts vs session length",
+    "name": "p99 dwell per post plausible",
+    "passed": true,
+    "observed": 29.07,
+    "expected": "10..60",
+    "detail": ""
+  },
+  {
+    "group": "T3 posts vs session length",
+    "name": "session total_dwell == sum(per-post dwell)",
+    "passed": true,
+    "observed": 0.0,
+    "expected": "< 0.01 s",
+    "detail": "checked 685 sessions"
+  },
+  {
+    "group": "T4 enter/exit balance",
+    "name": "enter/exit counts balanced per (session,post)",
+    "passed": true,
+    "observed": 0.9645,
+    "expected": ">= 0.90 within |diff|<=1",
+    "detail": "n (session,post) pairs = 19511; mean |enters-exits| = 1.052"
+  },
+  {
+    "group": "T5 join integrity",
+    "name": "dwell rows with condition assigned",
+    "passed": true,
+    "observed": "100.0%",
+    "expected": ">= 95%",
+    "detail": ""
+  },
+  {
+    "group": "T5 join integrity",
+    "name": "dwell rows with prolific_pid",
+    "passed": true,
+    "observed": "96.1%",
+    "expected": ">= 90%",
+    "detail": ""
+  },
+  {
+    "group": "T5 join integrity",
+    "name": "survey_dedup has one row per session",
+    "passed": true,
+    "observed": [
+      1081,
+      1167
+    ],
+    "expected": "dedup unique & < raw",
+    "detail": "key=survey_session_id; removed 86 duplicate rows"
+  },
+  {
+    "group": "T6 condition balance",
+    "name": "original-condition sessions",
+    "passed": true,
+    "observed": 345,
+    "expected": 354,
+    "detail": "full dist: {'original': 345, 'random': 340}"
+  },
+  {
+    "group": "T6 condition balance",
+    "name": "random-condition sessions",
+    "passed": true,
+    "observed": 340,
+    "expected": 349,
+    "detail": ""
+  },
+  {
+    "group": "T6 condition balance",
+    "name": "condition split near 50/50",
+    "passed": true,
+    "observed": "50.4% original",
+    "expected": "40%..60%",
+    "detail": ""
+  }
+]
